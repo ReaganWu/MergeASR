@@ -1,0 +1,12 @@
++incdir+include
+dot_product_unit.sv
+anchor_key_buffer_pingpong.sv
+anchor_compare_engine.sv
+anchor_mru_cache.sv
+cluster_member_count_sram.sv
+anchor_compare_mru.sv
+merge_rep_queue.sv
+representative_selector.sv
+index_engine.sv
+hbm_index_engine.sv
+q4_key_reader.sv
