@@ -15,6 +15,8 @@ our Alveo U55C FPGA prototype.
   `openai-whisper` (`off`, `mlp`, `mergeasr`, `full`).
 - `run_whisper_medium.py`: End-to-end **offline Whisper-Medium** CLI.
 - `test_core.py`: Self-contained unit tests (no Whisper checkpoint download required).
+- `print_fpga_thresholds.py`: Print or export (`--json`) Whisper-Medium encoder/decoder
+  thresholds and their FPGA `Q0.16` register values.
 
 ## Usage
 
@@ -33,4 +35,8 @@ python algorithm/run_whisper_medium.py \
   --audio path/to/audio.wav \
   --model-path medium \
   --merge-mode mergeasr
+
+# 4. Print or export Whisper-Medium thresholds as FPGA Q0.16 register values
+python algorithm/print_fpga_thresholds.py
+python algorithm/print_fpga_thresholds.py --json
 ```
