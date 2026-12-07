@@ -49,18 +49,19 @@ On-board measured replays (1× real-time) on a **Xilinx Alveo U55C** (130 MHz) r
 
 ### Post-Implementation Resource Breakdown
 
-Despite cutting end-to-end Whisper-Medium latency by **54.0%–72.5%** with exact transcript match, the standalone **MergeASR TM Engine** adds negligible hardware overhead: only **1.42% of user LUTs**, **1.98% of FFs**, **0.22% of DSPs** (just 3 DSP48E2 slices), **0.34% of BRAMs** (1.5 BRAM36 blocks), and **0 URAM** — under **0.25%** of total Alveo U55C device resources across every category. Its compact footprint sits cleanly inside SLR0 right next to HBM with timing closure at 133 MHz, demonstrating that cache-based token merging can be bolted onto existing NPU/TPU accelerators at virtually zero area cost.
+> [!TIP]
+> **Negligible Hardware Overhead:** While cutting end-to-end Whisper-Medium latency by **54.0%–72.5%** with exact transcript match, the standalone TM Engine uses under **2%** of user logic (1.42% LUTs, 1.98% FFs), **0.22%** DSPs (3 slices), **0.34%** BRAMs, and **0** URAM — less than **0.25%** of total Alveo U55C capacity, timing-closed in SLR0 at 133 MHz.
 
-| Module / Region | LUTs (% User / % Device) | FFs (% User / % Device) | DSP48E2 (% User / % Device) | BRAM36* (% User / % Device) | URAM |
+| Module | LUTs | FFs | DSP48E2 | BRAM36* | URAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **MergeASR TM Engine** | **3,196** (1.42% / 0.25%) | **4,170** (1.98% / 0.16%) | **3** (0.22% / 0.03%) | **1.5** (0.34% / 0.07%) | **0** |
-| OpenTPU Compute Core | 190,464 (84.90% / 14.61%) | 155,074 (73.63% / 5.95%) | 1,381 (99.78% / 15.30%) | 434.0 (99.20% / 21.53%) | 0 |
-| HBM Interconnect & Misc User Logic | 30,679 (13.68% / 2.35%) | 51,359 (24.39% / 1.97%) | 0 (0.00% / 0.00%) | 2.0 (0.46% / 0.10%) | 0 |
-| **Total User Region** | **224,339** (100% / 17.21%) | **210,603** (100% / 8.08%) | **1,384** (100% / 15.34%) | **437.5** (100% / 21.70%) | **0** |
-| Full Device (incl. Static Shell) | 332,228 (— / 25.48%) | 346,719 (— / 13.30%) | 1,388 (— / 15.38%) | 633.5 (— / 31.42%) | 0 |
+| **MergeASR TM Engine** | **3,196** (1.42%) | **4,170** (1.98%) | **3** (0.22%) | **1.5** (0.34%) | **0** |
+| OpenTPU Compute Core | 190,464 (84.90%) | 155,074 (73.63%) | 1,381 (99.78%) | 434.0 (99.20%) | 0 |
+| HBM Interconnect & Misc | 30,679 (13.68%) | 51,359 (24.39%) | 0 (0.00%) | 2.0 (0.46%) | 0 |
+| **Total User Region** | **224,339** (100%) | **210,603** (100%) | **1,384** (100%) | **437.5** (100%) | **0** |
+| Full Device (incl. Shell) | 332,228 | 346,719 | 1,388 | 633.5 | 0 |
 | *Alveo U55C Capacity* | *1,303,680* | *2,607,360* | *9,024* | *2,016* | *960* |
 
-<sub>*BRAM36 equivalent blocks (BRAM18 counted as 0.5).</sub>
+<sub>Percentages show share of the User Region (the TM Engine uses ≤ 0.25% of total Alveo U55C capacity across every resource). *BRAM36 equivalent (BRAM18 = 0.5).</sub>
 
 <details>
 <summary><strong>Prototype Hardware Configuration</strong></summary>
